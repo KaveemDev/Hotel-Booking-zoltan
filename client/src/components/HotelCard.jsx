@@ -2,6 +2,7 @@ import React, { useState, memo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Heart, MapPin, Star, ThumbsUp, Wifi, Car, Coffee, Utensils, ChevronRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import LoadingImage from './LoadingImage';
 
 const HotelCard = ({ hotel, onSelect, index = 0 }) => {
   const navigate = useNavigate();
@@ -99,7 +100,7 @@ const HotelCard = ({ hotel, onSelect, index = 0 }) => {
             </svg>
           </div>
         ) : (
-          <img
+          <LoadingImage
             src={image}
             alt={name}
             loading="lazy"

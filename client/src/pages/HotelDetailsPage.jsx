@@ -9,6 +9,7 @@ import { fetchHotelDetails, searchHotels, fetchBasicHotelInfo } from '../service
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import ErrorAlert from '../components/ErrorAlert';
+import LoadingImage from '../components/LoadingImage';
 import { setInternalNavigation } from '../components/DirectAccessGuard';
 
 const HotelDetailsPage = () => {
@@ -553,7 +554,7 @@ const HotelDetailsPage = () => {
                         onClick={() => openGallery(0)}
                         style={{ minHeight: '300px', height: 'clamp(300px, 40vh, 420px)' }}
                     >
-                        <img
+                        <LoadingImage
                             src={mainImage}
                             alt={hotel.HotelName}
                             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -569,7 +570,7 @@ const HotelDetailsPage = () => {
                             onClick={() => openGallery(idx)}
                             style={{ height: 'clamp(145px, 19vh, 205px)' }}
                         >
-                            <img
+                            <LoadingImage
                                 src={images[idx] || `https://via.placeholder.com/400x300?text=Photo+${idx + 1}`}
                                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                 alt={`${hotel?.HotelName || "Hotel"} ${idx + 1}`}
@@ -912,7 +913,7 @@ const HotelDetailsPage = () => {
 
                                                                 return (
                                                                     <>
-                                                                        <img
+                                                                        <LoadingImage
                                                                             src={roomImages[currentIdx] || roomImages[0]}
                                                                             alt={`${room.RoomName} ${currentIdx + 1}`}
                                                                             className="w-full h-full object-cover"

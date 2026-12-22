@@ -1,5 +1,7 @@
 # Zovotel - Hotel Booking Platform
 
+![Zovotel Showcase](assets/poster.jpg)
+
 Full-stack hotel search and booking platform powered by TBO Hotels API and Razorpay.
 
 ## Setup Instructions
